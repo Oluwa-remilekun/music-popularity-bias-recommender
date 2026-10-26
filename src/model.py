@@ -14,12 +14,12 @@ def train_als(train_matrix, factors=64, regularization=0.05, iterations=15, rand
 
 def recommend_all(model, train_matrix, userids, N=100):
     """Generate a top-N candidate list per user. Returns {user: (artist_ids, scores)}."""
-    cand = {}
+    recs= {}
     for u in userids:
         ids, scores = model.recommend(int(u), train_matrix[int(u)], N=N,
                                       filter_already_liked_items=True)
-        cand[int(u)] = (np.asarray(ids), np.asarray(scores, dtype=float))
-    return cand
+        recs[int(u)] = (np.asarray(ids), np.asarray(scores, dtype=float))
+    return recs
 
 
 def most_popular_baseline(popularity, N=10):

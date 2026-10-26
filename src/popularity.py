@@ -49,3 +49,41 @@ def long_tail_plot(popularity, save_path="results/fig1_longtail.png"):
     plt.title("Long-tail distribution of artist popularity")
     plt.savefig(save_path, dpi=150, bbox_inches="tight")
     plt.show()
+
+def popularity_bins(popularity, cut_fracs=(0.2, 0.5)):
+    """Assign each artist to a popularity tier by cumulative listening mass.
+    bin 0 = head (top 20% of plays), bin 1 = mid (20-50%), bin 2 = tail (rest)."""
+    order = np.argsort(popularity)[::-1]            # most popular first
+    cum   = np.cumsum(popularity[order])            # running total of plays
+    cuts  = [np.searchsorted(cum, f * cum[-1]) + 1 for f in cut_fracs]  # artist counts at each mass cut
+    bins = np.empty(len(popularity), dtype=int)
+    bins[order] = np.digitize(np.arange(len(order)), cuts)  # 0 head, 1 mid, 2 tail by rank
+    return bins
+
+def user_target_distribution(train_matrix, bins, users=None, n_bins=3):
+    """
+    Calculate each user's historical popularity distribution
+    across the head, mid, and tail categories.
+    """
+
+    if users is None:
+        users = range(train_matrix.shape[0])
+
+    targets = {}
+
+    for u in users:
+        u = int(u)
+
+        played = train_matrix[u].indices
+
+        if len(played) == 0:
+            continue
+
+        counts = np.bincount(
+            bins[played],
+            minlength=n_bins
+        ).astype(float)
+
+        targets[u] = counts / counts.sum()
+
+    return targets
