@@ -1,0 +1,7 @@
+{
+  "training": 12593742,
+  "validation": 1578515,
+  "testing": 3363349,
+  "total": 17535606,
+  "eligible_users": 358657
+}
