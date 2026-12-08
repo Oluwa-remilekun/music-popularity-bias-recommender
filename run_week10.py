@@ -1,4 +1,3 @@
-
 """Validation-based evaluation of popularity-bias mitigation methods."""
 
 import json
@@ -15,6 +14,7 @@ import matplotlib.pyplot as plt
 from src import data_loading, popularity, model, metrics
 from src.validation import train_val_test_split
 from src.experiment import generate_recommendations
+from src.research_details import paired_effect_size, grouping_details, demo_profiles
 
 
 LAMBDAS = [0.0, 0.1, 0.3, 0.5, 0.7, 1.0]
@@ -135,6 +135,7 @@ def prepare_data():
     )
 
     return {
+        "artists": artists,
         "train": train,
         "val_dict": val_dict,
         "test_dict": test_dict,
@@ -391,6 +392,8 @@ def significance_tests(per_user):
                 "method": method,
                 "metric": metric,
                 "statistic": float(statistic),
+                "rank_biserial": paired_effect_size(differences),
+                "nonzero_pairs": int(np.count_nonzero(differences)),
                 "p_value": float(p_value),
                 "mean_difference": float(
                     np.mean(differences)
@@ -610,11 +613,14 @@ def main():
         data["split_info"]
     )
 
+    save_json("week10_group_boundaries.json", grouping_details(data))
+
     primary = prepare_sample(data, seed=1)
 
     selected, validation_results = tune_lambda(primary)
 
     plot_validation(validation_results, selected)
+    save_json("demo_profiles.json", demo_profiles(primary, selected))
 
     print("\nRunning final test evaluation...", flush=True)
 

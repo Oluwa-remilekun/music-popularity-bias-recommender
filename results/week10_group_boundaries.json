@@ -1,0 +1,41 @@
+{
+  "rule": "argsort(argsort(mean_popularity)); group = rank * 3 // n_users",
+  "population": 358868,
+  "empty_profiles": 0,
+  "ties": "NumPy default argsort ordering; equal scores can span groups",
+  "groups": {
+    "Niche": {
+      "users": 119623,
+      "minimum": 1.0,
+      "maximum": 3722.7619047619046
+    },
+    "Moderate": {
+      "users": 119623,
+      "minimum": 3722.7714285714287,
+      "maximum": 6603.0
+    },
+    "Mainstream": {
+      "users": 119622,
+      "minimum": 6603.032258064516,
+      "maximum": 54664.0
+    }
+  },
+  "Head": {
+    "artists": 161,
+    "minimum_listeners": 8930.0,
+    "maximum_listeners": 55490.0,
+    "interaction_share": 0.20061138301864528
+  },
+  "Mid": {
+    "artists": 1054,
+    "minimum_listeners": 1745.0,
+    "maximum_listeners": 8827.0,
+    "interaction_share": 0.2994148204719455
+  },
+  "Tail": {
+    "artists": 291170,
+    "minimum_listeners": 0.0,
+    "maximum_listeners": 1744.0,
+    "interaction_share": 0.4999737965094092
+  }
+}
